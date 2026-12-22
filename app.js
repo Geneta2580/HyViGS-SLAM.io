@@ -8,7 +8,7 @@ function icon(el, name, label) {
   el.title = label;
 }
 // Leave either value blank until the corresponding project page goes live.
-const projectLinks = {github: '', arxiv: ''};
+const projectLinks = {github: 'https://github.com/Geneta2580/HyViGS-SLAM', arxiv: ''};
 for(const [key, url] of Object.entries(projectLinks)){
   if(!url)continue;
   const link=document.getElementById(key);
