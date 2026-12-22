@@ -18,6 +18,4 @@
 <use href="#ellipsoid" x="39" y="64"/><use href="#ellipsoid" x="89" y="64"/>
 <path d="M18 83 Q39 62 64 64 T108 46" fill="none" stroke="#112746" stroke-width="13" stroke-linecap="round"/>
 <path d="M18 83 Q39 62 64 64 T108 46" fill="none" stroke="url(#path)" stroke-width="8" stroke-linecap="round"/>
-<circle cx="18" cy="83" r="6" fill="#ffac37"/>
-<path d="M95 46 116 34 111 58 105 49Z" fill="#ffe379" stroke="#ffe379" stroke-linejoin="round" stroke-width="2"/>
 </svg>
