@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:05.800
+The top left shows the reference image for ORI R05.
+
+00:00:07.350 --> 00:00:10.150
+All four views zoom in on the entrance.
+
+00:00:11.000 --> 00:00:16.150
+Each system renders from its own estimated poses.
+
+00:00:16.600 --> 00:00:21.100
+These maps have no offline refinement.
+
+00:00:21.950 --> 00:00:24.680
+The views zoom in on the desk.
+
+00:00:28.300 --> 00:00:33.300
+The four views share a timestamp and center crop.
+
+00:00:42.100 --> 00:00:47.800
+Next we compare trajectories across four sequences.
+

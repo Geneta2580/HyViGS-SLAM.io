@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:04.600
+Dashed white lines show the ground truth.
+
+00:00:04.850 --> 00:00:09.250
+Rigid alignment preserves each estimated scale.
+
+00:00:09.600 --> 00:00:14.650
+Each sequence contributes equally to mean ATE.
+
+00:00:15.050 --> 00:00:17.380
+Orange marks the peak gap for VIGS-SLAM.
+
+00:00:17.550 --> 00:00:20.300
+Purple marks the peak gap for VINGS-Mono.
+
+00:00:20.600 --> 00:00:23.600
+Gaps compare 3D position errors with HyViGS-SLAM.
+

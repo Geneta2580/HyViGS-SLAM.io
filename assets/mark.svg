@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <title>HyViGS-SLAM Gaussian ellipsoid</title>
+ <defs>
+  <radialGradient id="density" cx=".44" cy=".34" r=".64">
+   <stop stop-color="#fff6c9"/><stop offset=".38" stop-color="#ffbf50"/>
+   <stop offset=".76" stop-color="#ff8f29" stop-opacity=".86"/>
+   <stop offset="1" stop-color="#de5e16" stop-opacity=".33"/>
+  </radialGradient>
+  <clipPath id="edge"><ellipse rx="31" ry="17.5"/></clipPath>
+ </defs>
+ <g transform="translate(32 32) rotate(-36)">
+  <ellipse rx="31" ry="17.5" fill="url(#density)" stroke="#ffc565" stroke-width="1.8"/>
+  <g fill="none" clip-path="url(#edge)" stroke="#fff5c4" stroke-width="1.5">
+   <ellipse rx="7.4" ry="17.5" transform="rotate(13)"/>
+   <ellipse cx="-17" rx="6.1" ry="14.4" transform="rotate(15 -17 0)"/>
+   <ellipse cx="17" rx="6.1" ry="14.4" transform="rotate(10 17 0)"/>
+   <ellipse rx="31" ry="6.1"/>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HyViGS-SLAM | Hybrid Gaussian Splatting SLAM</title>
+  <meta name="description" content="Explore HyViGS-SLAM from Beihang University. Compare Gaussian renderings with VIGS-SLAM across ORI, Oxford Spires and Hilti 2026.">
+  <meta name="author" content="Junxiang Pang, Lipu Zhou, Zhenzhong Wei">
+  <meta name="citation_title" content="HyViGS-SLAM: Hybrid Gaussian Splatting SLAM with Classical Visual-Inertial Estimation and Geometric Foundation Model">
+  <meta name="citation_author" content="Junxiang Pang">
+  <meta name="citation_author" content="Lipu Zhou">
+  <meta name="citation_author" content="Zhenzhong Wei">
+  <meta name="theme-color" content="#171620">
+  <link rel="icon" href="assets/mark.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="assets/media/hall.jpg" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-arxiv" viewBox="0 0 24 24"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zM14 2v6h6M8 13h8m-8 4h6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8c0-1 1-1.6 1.9-1.1l12 7.2a1.3 1.3 0 0 1 0 2.2l-12 7.2C7 20.8 6 20.2 6 19.2z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 2v20M9 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5m6 0h5a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-5M8 10l-2 2 2 2m8-4 2 2-2 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><path d="m8.6 8-4 4 4 4m7-8 4 4-4 4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5-5 2 2 5-6 4 6"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+</svg>
+<header class="hero" id="home">
+  <video id="backdrop" muted playsinline preload="none" poster="assets/media/hall.jpg" aria-hidden="true"></video>
+  <div class="shade"></div>
+  <nav class="mast wide" aria-label="Main">
+    <a href="#home" class="brand"><img src="assets/mark.svg?v=2" alt="" width="36" height="36">HyViGS-SLAM</a>
+    <button class="mobile" aria-expanded="false" aria-label="Open navigation" aria-controls="navlinks"><svg><use href="#i-menu"/></svg></button>
+    <div id="navlinks"><a href="#comparison">Comparison</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#videos">Videos</a><a href="#citation">BibTeX</a></div>
+  </nav>
+  <div class="headline">
+    <h1><span>Hy</span>ViGS-SLAM</h1>
+    <p class="subtitle">Hybrid Gaussian Splatting SLAM with Classical <span class="together">Visual-Inertial</span> Estimation and Geometric Foundation Model</p>
+    <p class="authors">Junxiang Pang <i></i> Lipu Zhou <i></i> Zhenzhong Wei</p>
+    <p class="uni"><img src="assets/beihang.png" alt="Beihang University" width="674" height="149"></p>
+    <div class="actions">
+      <a class="pill primary" href="assets/paper/HyViGS-SLAM.pdf" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>Paper PDF</a>
+      <!-- Add the public URLs to projectLinks in app.js when available. -->
+      <a class="pill resource" id="github" role="link" aria-disabled="true" title="Repository link pending"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub Repo</a>
+      <a class="pill resource" id="arxiv" role="link" aria-disabled="true" title="arXiv link pending"><svg aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv Page</a>
+      <a class="pill" href="#videos" id="watch"><svg><use href="#i-play"/></svg>Watch demo</a>
+    </div>
+  </div>
+  <div class="tour wide">
+    <span class="location"><svg><use href="#i-pin"/></svg>Oxford Spires <b>/</b> <span id="place">Great Hall</span></span>
+    <a class="jump" href="#comparison"><span>Compare renderings</span><svg aria-hidden="true"><use href="#i-up"/></svg></a>
+    <div class="tour-controls">
+      <button data-tour="0" aria-label="Great Hall" aria-pressed="true"><span></span></button>
+      <button data-tour="1" aria-label="Cloister" aria-pressed="false"><span></span></button>
+      <button data-tour="2" aria-label="Courtyard Arch" aria-pressed="false"><span></span></button>
+      <button class="round" id="motion" aria-label="Play background"><svg><use href="#i-play"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+<section id="comparison" class="section wrap">
+  <div class="section-top">
+    <div><h2>Rendering comparison</h2><p class="sub" id="hint">Drag the divider to compare the same view from two online maps.</p></div>
+    <div class="switch" role="group" aria-label="Comparison mode">
+      <button aria-pressed="true" id="stills"><svg><use href="#i-image"/></svg>Images</button>
+      <button aria-pressed="false" id="videoMode"><svg><use href="#i-video"/></svg>Video</button>
+    </div>
+  </div>
+  <video hidden id="paired" muted playsinline loop preload="none" data-src="assets/media/sync.mp4"></video>
+  <div id="viewer">
+    <div id="stage" style="--cut:50%">
+      <canvas id="panel" width="882" height="468" aria-label="VIGS-SLAM on the left, HyViGS-SLAM on the right"></canvas>
+      <div class="bar"><span><svg><use href="#i-grip"/></svg></span></div>
+      <input id="divider" type="range" min="0" max="100" step="0.1" value="50" aria-label="Percentage of VIGS-SLAM visible" aria-describedby="hint">
+      <div class="tag before">VIGS-SLAM <span id="scoreA">19.28 dB</span></div>
+      <div class="tag after">HyViGS-SLAM <span id="scoreB">27.69 dB</span></div>
+      <span class="tag original" hidden>Reference image</span>
+      <div class="overlay-controls">
+        <button id="reference" aria-pressed="false" title="Toggle the reference image"><svg><use href="#i-eye"/></svg><span>Reference</span></button>
+        <button id="expand" aria-label="Expand comparison" title="Expand comparison"><svg><use href="#i-expand"/></svg></button>
+      </div>
+      <span id="message" role="status" hidden></span>
+    </div>
+    <div id="scrub" hidden>
+      <button id="playSync" aria-label="Play comparison"><svg><use href="#i-play"/></svg></button>
+      <span>ORI R05</span><input type="range" step="0.033333" value="0" min="0" max="93.466667" id="seek" aria-label="Video time"><output id="clock">0:00 / 1:33</output>
+    </div>
+    <div id="scenes" role="group" aria-label="Choose a scene"></div>
+  </div>
+  <dialog id="lightbox" aria-label="Expanded comparison"></dialog>
+  <p id="description" class="note" aria-live="polite"></p>
+  <noscript>Enable JavaScript to use the comparison slider. The paper includes the image comparisons in Figure 4.</noscript>
+</section>
+<div class="wash">
+  <section id="abstract" class="section wrap">
+    <h2>Abstract</h2>
+    <p class="prose">Camera tracking needs frequent pose updates, while dense mapping can run at a lower rate. HyViGS-SLAM separates these tasks so a classical visual-inertial estimator can track motion while a geometric foundation model predicts scene structure and a Gaussian mapper builds a dense map. The system completed all 15 sequences in our evaluation.</p>
+    <div class="findings">
+      <div><strong>2.4–3.0×</strong><span>system frame rate</span></div>
+      <div><strong>57.9–71.8%</strong><span>less peak GPU memory</span></div>
+    </div>
+    <p class="note">Compared with VIGS-SLAM and VINGS-Mono on the three ORI sequences completed by all methods in Figure 1 (R03–R05).</p>
+  </section>
+  <section id="method" class="section wrap">
+    <h2>Method</h2>
+    <p class="prose">HyViGS-SLAM runs three modules asynchronously. The estimator selects keyframes based on camera motion. The geometric foundation model then uses camera poses to predict depth and confidence. The mapper adds and optimizes Gaussians in batches, with a separate schedule for density control.</p>
+    <figure><a href="assets/paper/system.png" target="_blank" rel="noopener" aria-label="Open full-resolution system diagram"><img src="assets/paper/system.png" width="2048" height="1064" loading="lazy" alt="The visual-inertial front end passes keyframes to pose-conditioned depth prediction, loop closure and batch-wise Gaussian mapping."></a>
+    <figcaption>System overview from Figure 2. Select the diagram to view it at full resolution.</figcaption></figure>
+  </section>
+</div>
+<section id="results" class="section wrap">
+  <div class="section-top">
+    <div><h2>Computational efficiency</h2><p class="sub">ORI R03 · 3,794 frames · Online mapping without offline refinement</p></div>
+    <a class="source" href="assets/paper/HyViGS-SLAM.pdf#page=7" target="_blank" rel="noopener">Table V ↗</a>
+  </div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Computational efficiency on ORI R03">
+    <table>
+      <thead><tr><th scope="col">Method</th><th scope="col">Tracking FPS ↑</th><th scope="col">System FPS ↑</th><th scope="col">Peak VRAM (GiB) ↓</th><th scope="col">Gaussians (K) ↓</th><th scope="col">Map size (MB) ↓</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">VINGS-Mono</th><td>3.66</td><td>3.54</td><td>22.66</td><td>4,400.38</td><td>1,073.69</td></tr>
+        <tr><th scope="row">VIGS-SLAM</th><td>2.76</td><td>2.68</td><td>37.69</td><td>920.73</td><td>62.61</td></tr>
+        <tr class="ours"><th scope="row">HyViGS-SLAM</th><td>11.29</td><td>10.65</td><td>9.73</td><td>223.65</td><td>15.21</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">System FPS includes the time to export the final map. On R03, HyViGS-SLAM processes 3.97× as many frames per second as VIGS-SLAM and uses 74.2% less peak GPU memory.</p>
+</section>
+<div class="wash">
+  <section id="videos" class="section wrap">
+    <div class="section-top">
+      <h2>Video demonstrations</h2>
+      <div class="switch" role="group" aria-label="Video chapter" id="chapters">
+        <button aria-pressed="true" data-clip="flight">Map tour</button><button aria-pressed="false" data-clip="render">Rendering</button><button aria-pressed="false" data-clip="pose">Trajectory</button>
+      </div>
+    </div>
+    <video id="demo" controls playsinline preload="none" poster="assets/media/flight.jpg" src="assets/media/flight.mp4" aria-label="Oxford Spires map tour">
+      <track kind="captions" srclang="en" label="English" src="assets/media/flight.vtt">
+    </video>
+    <p id="demoCaption" class="note" aria-live="polite">Oxford Spires · A flight through the offline-refined Great Hall, Cloister and Courtyard Arch maps on CC02 and BL02.</p>
+  </section>
+</div>
+<section id="citation" class="section wrap">
+  <div class="section-top"><h2>BibTeX</h2><button class="copy" id="copy"><svg><use href="#i-copy"/></svg><span>Copy</span></button></div>
+  <pre tabindex="0"><code id="bib">@unpublished{pang_hyvigs_slam,
+  author = {Pang, Junxiang and Zhou, Lipu and Wei, Zhenzhong},
+  title  = {{HyViGS-SLAM}: Hybrid Gaussian Splatting SLAM with Classical
+            Visual-Inertial Estimation and Geometric Foundation Model},
+  note   = {Manuscript, Beihang University}
+}</code></pre>
+</section>
+</main>
+<footer><div class="wrap"><span>HyViGS-SLAM &nbsp;·&nbsp; Page design inspired by <a href="https://geneta2580.github.io/HyVGGT-VO.io/">HyVGGT-VO</a></span><a href="#home">Back to top <svg><use href="#i-up"/></svg></a></div></footer>
+</body>
+</html>
