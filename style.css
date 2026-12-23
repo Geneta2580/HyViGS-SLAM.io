@@ -16,14 +16,14 @@ svg{display:inline-block;width:19px;height:19px;stroke:currentColor;stroke-width
 .shade{z-index:-1;background:linear-gradient(180deg,rgba(8,10,21,.68),rgba(13,13,24,.22) 27%,rgba(11,12,24,.23) 68%,rgba(8,9,20,.68)),radial-gradient(ellipse at center,rgba(12,12,21,.54),rgba(13,13,24,.13) 85%)}
 .mast,.tour,.section-top,footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .brand,.location,.tour-controls,#navlinks,.actions,.pill,.switch,.copy,footer a{display:flex;align-items:center}
-.brand{font-size:19px;font-weight:730;letter-spacing:-.8px;gap:10px}
-.brand img{width:41px;height:41px}
+.brand{font-size:19px;font-weight:730;letter-spacing:-.8px}
 #navlinks{gap:clamp(22px,2.7vw,44px);font-size:14px;font-weight:520}
 #navlinks a{transition:color .2s}
 #navlinks a:hover{color:var(--gold)}
 .headline{align-self:center;text-align:center;padding:28px 4% 36px;text-shadow:0 2px 14px #06091842}
-h1{font-size:clamp(62px,7.4vw,114px);line-height:1.08;font-weight:760;letter-spacing:-.058em}
-h1 span{color:var(--gold)}
+h1{font-size:clamp(62px,7.4vw,114px);line-height:1.08;font-weight:760;letter-spacing:-.046em;white-space:nowrap}
+h1 img{width:.96em;height:.96em;vertical-align:-.115em;margin-right:.16em}
+h1 span{color:var(--gold);margin-right:.022em}
 .subtitle{margin:15px auto 0;max-width:930px;font-size:clamp(22px,2.02vw,31px);line-height:1.33;font-weight:515;letter-spacing:-.026em;text-wrap:balance}
 .authors{display:flex;justify-content:center;align-items:center;gap:16px;font-size:clamp(17px,1.36vw,21px);font-weight:510;margin-top:24px;line-height:1.5}
 .authors i{width:4px;height:4px;background:var(--gold);border-radius:50%}
@@ -142,9 +142,9 @@ footer svg{width:16px}
   #navlinks a{display:block;padding:10px 0;font-size:16px}
   #navlinks.open{display:block}
   .hero{grid-template-rows:64px 1fr 60px}
-  .brand{font-size:17px;gap:7px}.brand img{width:30px}
+  .brand{font-size:17px}
   .headline{padding:28px 4%}
-  h1{font-size:clamp(40px,12vw,68px)}
+  h1{font-size:min(11.35vw,68px)}
   .subtitle{font-size:clamp(17px,4.6vw,22px);line-height:1.4}
   .authors{gap:8px;font-size:clamp(12px,3.35vw,16px);letter-spacing:-.02em}.authors i{width:3px;height:3px}
   .uni{width:clamp(195px,52vw,239px);margin-top:20px}
@@ -178,8 +178,6 @@ footer svg{width:16px}
 @media(max-width:380px){.actions{flex-wrap:wrap}.pill{padding:0 9px}.authors{gap:5px}.location{font-size:10px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 .together{white-space:nowrap}
-h1{letter-spacing:-.046em}
-h1 span{margin-right:.022em}
 #divider{appearance:none;-webkit-appearance:none}
 #divider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:1px;height:100%}
 #divider::-moz-range-thumb{width:1px;border:0}
@@ -206,7 +204,7 @@ h1 span{margin-right:.022em}
 }
 @media(max-height:530px) and (orientation:landscape){
  .hero{grid-template-rows:41px 1fr 40px}
- .brand img{width:30px;height:30px}.brand{font-size:15px}
+ .brand{font-size:15px}
  .headline{padding:2px 4%}
  .subtitle,.authors,.uni,.actions{margin-top:7px}
  .subtitle{font-size:clamp(14px,2vw,18px);max-width:680px}
